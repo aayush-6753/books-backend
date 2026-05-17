@@ -11,6 +11,8 @@ const buildBookPayload = (body) => {
         : body.publishYear;
     const rawBookPdf = typeof body.bookPdf === 'string' ? body.bookPdf.trim() : '';
     const rawPdfName = typeof body.pdfName === 'string' ? body.pdfName.trim() : '';
+    const rawBookImage = typeof body.bookImage === 'string' ? body.bookImage.trim() : '';
+    const rawImageName = typeof body.imageName === 'string' ? body.imageName.trim() : '';
 
     if (!title || !author) {
         return {
@@ -41,13 +43,27 @@ const buildBookPayload = (body) => {
         };
     }
 
+    if (rawBookImage && !rawBookImage.startsWith('data:image/')) {
+        return {
+            error: 'Book image must be a valid image data URL.'
+        };
+    }
+
+    if (rawImageName && !rawBookImage) {
+        return {
+            error: 'An image name cannot be saved without an image file.'
+        };
+    }
+
     return {
         payload: {
             title,
             author,
             ...(publishYear !== undefined ? { publishYear } : {}),
             bookPdf: rawBookPdf,
-            pdfName: rawBookPdf ? rawPdfName : ''
+            pdfName: rawBookPdf ? rawPdfName : '',
+            bookImage: rawBookImage,
+            imageName: rawBookImage ? rawImageName : ''
         }
     };
 };

@@ -25,6 +25,15 @@ export const bookSchema = new mongoose.Schema(
             type: String,
             default: '',
             trim: true
+        },
+        bookImage: {
+            type: String,
+            default: ''
+        },
+        imageName: {
+            type: String,
+            default: '',
+            trim: true
         }
     },
     {
