@@ -4,15 +4,27 @@ export const bookSchema = new mongoose.Schema(
     {
         title: {
             type: String,
-            required: true
+            required: true,
+            trim: true
         },
         author: {
             type: String,
-            required: true
+            required: true,
+            trim: true
         },
         publishYear: {
             type: Number,
-            required: true
+            required: false,
+            min: 0
+        },
+        bookPdf: {
+            type: String,
+            default: ''
+        },
+        pdfName: {
+            type: String,
+            default: '',
+            trim: true
         }
     },
     {
